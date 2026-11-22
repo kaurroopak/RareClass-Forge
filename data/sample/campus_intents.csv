@@ -1,0 +1,26 @@
+text,label
+My hostel room light is not working,hostel_maintenance
+There is a water leak in my hostel bathroom,hostel_maintenance
+Please send someone to repair my room fan,hostel_maintenance
+The washroom tap in my block is broken,hostel_maintenance
+I need to report a damaged cupboard in my room,hostel_maintenance
+The Wi-Fi keeps disconnecting in my room,wifi_issue
+I cannot connect to the campus wireless network,wifi_issue
+The internet is very slow in the library,wifi_issue
+My laptop says the university Wi-Fi has no internet,wifi_issue
+Can someone help me reset my campus Wi-Fi connection,wifi_issue
+I am unable to log into the learning management system,lms_access
+The LMS page is showing an error when I sign in,lms_access
+I cannot access my course material on LMS,lms_access
+My LMS password is not being accepted,lms_access
+The lecture recording is missing from my LMS course,lms_access
+When will the timetable for next semester be released,timetable_query
+Where can I find my updated class schedule,timetable_query
+My timetable shows two classes at the same time,timetable_query
+Has the room number for tomorrow's lecture changed,timetable_query
+Please tell me where to check the examination timetable,timetable_query
+I need access to the computer science laboratory,lab_access
+The lab door access card is not working,lab_access
+How can I get permission to use the computing lab,lab_access
+The computer lab is locked during the scheduled session,lab_access
+I cannot log in to the desktop computers in the lab,lab_access

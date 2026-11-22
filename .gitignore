@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.cache/
+.huggingface/
+models/
+outputs/
+data/processed/
+.streamlit/secrets.toml
+.DS_Store
