@@ -83,7 +83,7 @@ elif not use_generator:
 st.subheader("3. Validate and augment")
 if not synthetic.empty:
     accepted, rejected, report = validate_synthetic(
-        synthetic, train_df, val_df, test_df, similarity_threshold=similarity_threshold
+        synthetic, train_df, similarity_threshold=similarity_threshold
     )
     x,y,z = st.columns(3)
     x.metric("Accepted", len(accepted))

@@ -18,7 +18,7 @@ def test_validator_rejects_duplicate():
     train = pd.DataFrame({"text":["reset my password"],"label":["account"]})
     syn = pd.DataFrame({"text":["reset my password"],"label":["account"]})
     empty = pd.DataFrame({"text":[],"label":[]})
-    accepted, rejected, report = validate_synthetic(syn, train, empty, empty)
+    accepted, rejected, report = validate_synthetic(syn, train)
     assert len(accepted) == 0
     assert len(rejected) == 1
 
@@ -69,6 +69,24 @@ def test_fallback_fills_quota_and_validates():
     out = gen.generate_for_classes(train, ["hostel_maintenance"], 8)
     assert len(out) == 8
     empty = pd.DataFrame({"text": [], "label": []})
-    acc, rej, rep = validate_synthetic(out, train, empty, empty, similarity_threshold=0.92)
+    acc, rej, rep = validate_synthetic(out, train, similarity_threshold=0.92)
     assert len(acc) >= 4
     assert gen.last_report.loc[0, "template_fallback"] == 8
+
+
+
+def test_validator_uses_training_data_only():
+    train = pd.DataFrame({
+        "text": ["my bank card is not working"],
+        "label": ["card_issue"],
+    })
+    synthetic = pd.DataFrame({
+        "text": ["please explain the status of my international transfer"],
+        "label": ["transfer_status"],
+    })
+
+    accepted, rejected, report = validate_synthetic(
+        synthetic, train, similarity_threshold=0.99
+    )
+    assert len(accepted) == 1
+    assert len(rejected) == 0
